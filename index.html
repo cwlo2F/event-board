@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>event-board</title>
+    <style>
+        #clock {
+            font-size: 20cqw;
+            font-variant-numeric: tabular-nums;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+
+        main {
+            text-align: center;
+            display: grid;
+            width: 100%;
+            grid-template-columns: minmax(0, 1fr) 0.5rem minmax(0, 1fr);
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .time-panel {
+            container-type: inline-size;
+        }
+
+        .divider {
+            align-self: center;
+            height: 4rem;
+            border-radius: 999px;
+            background-color: #bbb;
+            cursor: col-resize
+        }
+
+        .divider:hover {
+            background-color: #888;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <p contenteditable="true">시험 종료 10분 전입니다.</p>
+        <div class="divider"></div>
+        <div class="time-panel">
+            <time id="clock">15:17:00</time>
+            <div>
+                <label for="event-start">시작 시각</label>
+                <input id="event-start" type="time">
+                <output id="start-display" for="event-start"></output>
+            </div>
+            <div>
+                <label for="event-end">종료 시각</label>
+                <input id="event-end" type="time">
+                <output id="end-display" for="event-end"></output>
+            </div>
+            <button id="fullscreen-button" type="button">전체 화면</button>
+        </div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
