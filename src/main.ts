@@ -13,19 +13,31 @@ if (clock !== null) {
     setInterval(updateClock, 1000)
 }
 
-function bindTimeInput(inputId: string, displayId: string) {
-    const input = document.getElementById(inputId)
-    const display = document.getElementById(displayId)
+const startInput = document.getElementById("event-start")
+const endInput = document.getElementById("event-end")
+const eventHours = document.getElementById("event-hours")
 
-    if (input instanceof HTMLInputElement && display !== null) {
-        input.addEventListener("change", () => {
-            display.textContent = input.value
-        })
+if (startInput instanceof HTMLInputElement &&
+    endInput instanceof HTMLInputElement &&
+    eventHours !== null) {
+    const updateEventHours = () => {
+        const start = startInput.value
+        const end = endInput.value
+
+        if (start && end) {
+            eventHours.textContent = `${start}-${end}`
+        } else if (start) {
+            eventHours.textContent = `시작 ${start}`
+        } else if (end) {
+            eventHours.textContent = `종료 ${end}`
+        } else {
+            eventHours.textContent = ""
+        }
     }
-}
 
-bindTimeInput("event-start", "start-display")
-bindTimeInput("event-end", "end-display")
+    startInput.addEventListener("change", updateEventHours)
+    endInput.addEventListener("change", updateEventHours)
+}
 
 const fullscreenButton = document.getElementById("fullscreen-button")
 
@@ -108,6 +120,14 @@ if (wakeLockButton instanceof HTMLButtonElement && "wakeLock" in navigator) {
             !wakeLockButton.disabled) {
             requestWakeLock()
         }
+    })
+}
+
+const themeSelect = document.getElementById("theme-select")
+
+if (themeSelect instanceof HTMLSelectElement) {
+    themeSelect.addEventListener("change", () => {
+        document.documentElement.style.colorScheme = themeSelect.value
     })
 }
 
