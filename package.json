@@ -1,9 +1,10 @@
 {
   "name": "event-board",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tsc --strict --module esnext --target es2020 src/main.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

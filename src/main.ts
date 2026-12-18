@@ -73,4 +73,42 @@ if (divider instanceof HTMLDivElement) {
     })
 }
 
+const wakeLockButton = document.getElementById("wake-lock-button")
+
+if (wakeLockButton instanceof HTMLButtonElement && "wakeLock" in navigator) {
+    wakeLockButton.hidden = false
+    const requestWakeLock = () => {
+        wakeLockButton.disabled = true
+
+        navigator.wakeLock.request("screen")
+            .then((lock) => {
+                wakeLockButton.textContent = "화면 켜 두는 중"
+
+                lock.addEventListener("release", () => {
+                    wakeLockButton.textContent = "화면 켜 두기"
+                    wakeLockButton.disabled = false
+                })
+            })
+            .catch((error) => {
+                wakeLockButton.disabled = false
+                console.log("화면 절전 방지 요청이 실패했습니다.", error)
+            })
+    }
+
+    let keepScreenOn = false
+
+    wakeLockButton.addEventListener("click", () => {
+        keepScreenOn = true
+        requestWakeLock()
+    })
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" &&
+            keepScreenOn &&
+            !wakeLockButton.disabled) {
+            requestWakeLock()
+        }
+    })
+}
+
 export { }
